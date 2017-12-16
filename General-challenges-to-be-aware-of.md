@@ -1,6 +1,6 @@
 # garbage collection/Memory use
 
-the node-opencv mat type does not appear too advertise it's size to nodejs, and as a consequence they are not picked up by the GC (Garbage Collection) mechanisms as priority objects to be released.
+the node-opencv mat type does not appear too advertise it's size to nodejs, and as a consequence they are not picked up by the GC (Garbage Collection) mechanisms as priority objects to be released, and do not seem to count towards node's concept of it's memory usage.
 
 The outcome of this is that without manual release of the mat objects, node can easily consume all the RAM available very quickly.
 
@@ -29,4 +29,14 @@ Async processing generally allows for frames to be delivered out of order.  e.g.
 However, certain processes require to process frames in sequence.  e.g. the background subtractor works best of frames are in order, and delivery of video to a live feed or recording should be in order.
 
 So some form of frame order recovery is required.
+
+# Node Red message cloning
+
+If a node-opencv mat object is stored in a node-red message directly, and that message is cloned, the mat object becomes unusable.
+
+## thoughts
+
+does this merit an investigation of what it is about the cloning in NR that causes the mat to become unusable; there may be options to resolve this in node-opencv by adding functionality to ocv:mat?
+
+However, if we manage to truly clone the mat object, this may also be a performance issue for us, as copying a large quantity of data (~1mbyte for 640x480) is not efficient, and when processing video, efficiency is important for success.
 
