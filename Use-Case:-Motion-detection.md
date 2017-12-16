@@ -9,7 +9,7 @@ To receive video frames from a camera, and create a MJPEG stream available at a 
 * Encode to JPEG.
 * enable stream to be read.
 * frames should be sent in order.
-* MAY benefit from smoothing delivery time at output.
+* WILL benefit from smoothing delivery time at output.
 
 # existing nodes which can contribute to this use case:
 https://github.com/bartbutenaers/node-red-contrib-multipart-stream-encoder - various fixes branch
