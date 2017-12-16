@@ -46,6 +46,10 @@ for each image - must be presented in order.  Async callback of a monochrome ima
 
 `    bg.apply(img, function(err, mat){});`
 
+assumed required at end:
+
+`    bg.release();`
+
 ### find contours in monchrome img:
 
 currently synchronous.
