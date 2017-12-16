@@ -42,3 +42,20 @@ The result of this is that messages flowing in a NR flow may not be in frame ord
 
 So the challenge is to have the users easily understand that the messages flowing may not be in order, and how this may affect what they are trying to achieve.  Or to hide it all from them, and make it so that it does not matter to them that the messages are not ordered.
 
+## Async and frames
+
+If the system stores frames for a flow, then any one frame could be at one of a variety of stages of 'completeness'.
+
+Each process performed on a frame will do a combination of the following:
+
+* Add data to the frame
+* Remove data from a frame - mat.release() called if an image.
+* Modify data in a frame - e.g. drawing onto a frame.
+
+Because processing may be asynchronous, some care must be taken with certain operations.  In general, Async operations in node-opencv should be safe from the removal of data which they are working on (by incrementing the mat reference at time of call).  Modification of data is less secure.
+
+But in general terms, processes will need to know if items within a frame have been processed or not (i.e. whether processing should be started against them or not).  Also in general terms, items within a frame may be processed more than once by different nodes - e.g. the original frame may be used by resize, and then later by jppeg encode.
+
+But in the same thought process, modified data must become something new; yet to maintain efficiency, we would prefer not to duplicate.  e.g. the original frame is required for resize before background subtraction, but is later modified by drawing on it (direct modification to avoid copy of data).  This implies removing it from the frame for the period of operation, and re-adding it on completion under a new 'name'.
+
+
