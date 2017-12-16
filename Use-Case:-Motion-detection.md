@@ -76,7 +76,9 @@ sorting contours based on area:
 ## challenges
 
 ### frame order
-It is possible for the jpeg encoding to deliver out of order results.  The final output is required to be in original frame order
+It is possible for any of the async processes to deliver out of order results.  The bgsubtractor and final output require  original frame order.
 
 ### frame timing on output
-because of Nodejs GC operations, frame input timing can vary, but also the jpeg encoding time can vary according to CPU load.  In this simple use case, the variations are not vast, but consideration should be made of the possibilities around smoothing the delivery of the final jpeg images.
+because of Nodejs GC operations, frame input timing can vary, but each operation time can vary according to CPU load.  In this more complex case, the variations are significant, and consideration must be made of the possibilities around smoothing the delivery of the final jpeg images.
+
+Processing times for various operations can vary according to what is found in the image; 
