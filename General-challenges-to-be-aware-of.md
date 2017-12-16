@@ -1,4 +1,4 @@
-# garbage collection
+# garbage collection/Memory use
 
 the node-opencv mat type does not appear too advertise it's size to nodejs, and as a consequence they are not picked up by the GC (Garbage Collection) mechanisms as priority objects to be released.
 
