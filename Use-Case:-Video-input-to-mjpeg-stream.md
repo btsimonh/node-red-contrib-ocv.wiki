@@ -30,6 +30,10 @@ To release the camera at the end:
 
 `     vid.release();`
 
+### resize:
+
+`    img.resize(width, height, function(err, img){});`
+
 ### encode to jpeg (async):
 
 `    img.toBuffer(function(err, data){});`
