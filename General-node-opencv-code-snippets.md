@@ -45,7 +45,7 @@ sorting contours based on area:
 
 >     var areas = [];
 >     for (var c = 0; c < numcnts; c++){
->         var area = { area:msg.cnts.area(c), index:c };
+>         var area = { area:cnts.area(c), index:c };
 >         areas.push(area);
 >     }
 >     var fn = function(a, b){
@@ -69,7 +69,7 @@ to write a frame:
 
 (can this be async?  if so, would need to ensure frame order?)
 
->      writer.writeSync(msg.camera);
+>      writer.writeSync(img);
 
 to end the file:
 
