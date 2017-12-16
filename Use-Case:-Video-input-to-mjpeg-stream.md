@@ -6,6 +6,8 @@ To receive video frames from a camera, and create a MJPEG stream available at a 
 * Resize (?) frames.
 * Encode to JPEG.
 * enable stream to be read.
+* frames should be sent in order.
+* MAY benefit from smoothing delivery time at output.
 
 # existing nodes which can contribute to this use case:
 https://github.com/bartbutenaers/node-red-contrib-multipart-stream-encoder - various fixes branch
@@ -28,4 +30,14 @@ To release the camera at the end:
 
 `     vid.release();`
 
+### encode to jpeg (async):
 
+`    img.toBuffer(function(err, data){});`
+
+## challenges
+
+### frame order
+It is possible for the jpeg encoding to deliver out of order results.  The final output is required to be in original frame order
+
+### frame timing on output
+because of Nodejs GC operations, frame input timing can vary, but also the jpeg encoding time can vary according to CPU load.  In this simple use case, the variations are not vast, but consideration should be made of the possibilities around smoothing the delivery of the final jpeg images.
