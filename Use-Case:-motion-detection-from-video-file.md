@@ -12,7 +12,7 @@ To read video frames from a file, and create a video file containing highlighted
 # existing nodes which can contribute to this use case:
 
 ## node-opencv code snippets:
-### Read frames from camera.
+### Read frames from file.
 once, at startup (check???):
 
 `     var vid = new cv.VideoCapture(filename);`
@@ -66,7 +66,7 @@ sorting contours based on area:
 >     var bounding = cnts.boundingRect(c);
 >     img.rectangle([bounding.x*scalex, bounding.y*scaley], [bounding.width*scalex, bounding.height*scaley], [0, 0, 255], 2);
 
-### write to file (async):
+### write frames to file:
 
 at start:
 
@@ -74,7 +74,7 @@ at start:
 
 for each frame:
 
->    writer.writeSync(im);  // add async version
+>    writer.writeSync(im);  // TODO add async version
 
 at end:
 
